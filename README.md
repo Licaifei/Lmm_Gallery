@@ -40,5 +40,11 @@
 
 ## Release Note 模板
 
-已提供标准化 GitHub Release Note 模板：`/.github/RELEASE_NOTE_TEMPLATE.md`。
+已提供标准化 GitHub Release Note 模板：`.github/RELEASE_NOTE_TEMPLATE.md`。
 可在每次版本发布前复制并填写，确保前后端、测试、升级与回滚信息完整。
+
+
+## 设计师 Agent
+
+已新增 Neo-Brutalism UI 设计师 Agent Prompt：`docs/agents/neo_brutalism_ui_designer_agent.md`。  
+该 Agent 用于重新探索首页 Feed、FAB 展开态、全屏预览等核心界面风格。
