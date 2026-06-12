@@ -21,4 +21,12 @@ class AppColors {
   static const success = Color(0xFF54C58A);
   static const warning = Color(0xFFF0BE5A);
   static const error = Color(0xFFE87878);
+
+  // Neo-Brutalism
+  static const paperWhite = Color(0xFFFFF8E8);
+  static const inkBlack = Color(0xFF111111);
+  static const candyGreen = Color(0xFF8CFF9A);
+  static const candyYellow = Color(0xFFFFE66D);
+  static const candyPink = Color(0xFFFF7AB6);
+  static const candyBlue = Color(0xFF65B8FF);
 }
