@@ -1,3 +1,4 @@
 .codex/
+.claude/
 .handoff/*.done.json
 .handoff/*.log

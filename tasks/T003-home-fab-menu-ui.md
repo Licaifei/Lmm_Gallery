@@ -6,6 +6,16 @@
 
 ## 读取上下文
 
+进入后台 worktree 后，必须先运行：
+
+```powershell
+git merge --ff-only work
+Test-Path tasks/T003-home-fab-menu-ui.md
+Test-Path spec/02-home-fab-menu-ui-spec.md
+```
+
+如果不能快进到 `work` 或任务/spec 文件不存在，停止并写入 `.handoff/T003.done.json`，状态为 `blocked`。
+
 必须先读：
 
 - `spec/00-neo-brutalism-ui-foundation-spec.md`
@@ -61,4 +71,3 @@ flutter test test/features/home/home_fab_menu_test.dart
 - `tests`
 - `risks`
 - `notes`
-
