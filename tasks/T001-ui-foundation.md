@@ -27,6 +27,7 @@ Test-Path spec/00-neo-brutalism-ui-foundation-spec.md
 ## 允许修改文件
 
 - `pubspec.yaml`
+- `pubspec.lock`
 - `lib/main.dart`
 - `lib/design_system/tokens/app_colors.dart`
 - `lib/design_system/tokens/app_radius.dart`

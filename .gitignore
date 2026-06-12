@@ -1,4 +1,6 @@
 .codex/
 .claude/
+.dart_tool/
+build/
 .handoff/*.done.json
 .handoff/*.log
