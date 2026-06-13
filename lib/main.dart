@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'features/home/presentation/pages/home_page.dart';
 import 'design_system/theme/app_theme_light.dart';
 import 'design_system/theme/app_theme_dark.dart';
 
@@ -17,9 +18,7 @@ class LmmGalleryApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildLightTheme(),
       darkTheme: buildDarkTheme(),
-      home: const Scaffold(
-        body: Center(child: Text('LMM Gallery')),
-      ),
+      home: const HomePage(),
     );
   }
 }
