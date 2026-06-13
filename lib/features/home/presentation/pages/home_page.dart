@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../design_system/tokens/app_borders.dart';
-import '../../../../design_system/tokens/app_colors.dart';
 import '../../data/home_feed_mock_data.dart';
 import '../../domain/feed_models.dart';
 import '../widgets/feed_card.dart';
 import '../widgets/greeting_banner.dart';
 import '../widgets/home_bottom_nav.dart';
+import '../widgets/home_fab_menu.dart';
 import '../widgets/home_top_bar.dart';
 import '../widgets/quick_action_tile.dart';
 
@@ -20,6 +19,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   HomeTab _currentTab = HomeTab.home;
   late List<FeedPost> _posts;
+  bool _isFabOpen = false;
 
   @override
   void initState() {
@@ -44,79 +44,82 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  void _toggleFab() {
+    setState(() => _isFabOpen = !_isFabOpen);
+  }
+
+  void _onUploadPhoto() {
+    setState(() => _isFabOpen = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('上传照片 - 功能开发中')),
+    );
+  }
+
+  void _onCreatePost() {
+    setState(() => _isFabOpen = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('发布动态 - 功能开发中')),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () async {},
-          child: CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 16),
-                    const HomeTopBar(),
-                    const SizedBox(height: 12),
-                    const GreetingBanner(),
-                    const SizedBox(height: 16),
-                    const QuickActionTile(),
-                    const SizedBox(height: 16),
-                  ],
-                ),
+    return Stack(
+      children: [
+        Scaffold(
+          body: SafeArea(
+            child: RefreshIndicator(
+              onRefresh: () async {},
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 16),
+                        const HomeTopBar(),
+                        const SizedBox(height: 12),
+                        const GreetingBanner(),
+                        const SizedBox(height: 16),
+                        const QuickActionTile(),
+                        const SizedBox(height: 16),
+                      ],
+                    ),
+                  ),
+                  SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) {
+                        final post = _posts[index];
+                        return Padding(
+                          padding: EdgeInsets.only(
+                              bottom: index < _posts.length - 1 ? 12 : 0),
+                          child: FeedCard(
+                            post: post,
+                            onLikeTap: () => _onLikeTap(index),
+                            onCommentTap: () => _onCommentTap(index),
+                          ),
+                        );
+                      },
+                      childCount: _posts.length,
+                    ),
+                  ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 80)),
+                ],
               ),
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final post = _posts[index];
-                    return Padding(
-                      padding: EdgeInsets.only(
-                          bottom: index < _posts.length - 1 ? 12 : 0),
-                      child: FeedCard(
-                        post: post,
-                        onLikeTap: () => _onLikeTap(index),
-                        onCommentTap: () => _onCommentTap(index),
-                      ),
-                    );
-                  },
-                  childCount: _posts.length,
-                ),
-              ),
-              const SliverToBoxAdapter(child: SizedBox(height: 80)),
-            ],
+            ),
+          ),
+          bottomNavigationBar: HomeBottomNav(
+            currentTab: _currentTab,
+            onTabChanged: (tab) => setState(() => _currentTab = tab),
           ),
         ),
-      ),
-      floatingActionButton: GestureDetector(
-        onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('展开快捷操作')),
-          );
-        },
-        child: Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(
-            color: AppColors.candyPink,
-            border: AppBorders.brutal,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: const [
-              BoxShadow(
-                color: AppColors.inkBlack,
-                offset: Offset(3, 3),
-                blurRadius: 0,
-              ),
-            ],
-          ),
-          child: const Icon(Icons.add, color: AppColors.inkBlack, size: 28),
+        HomeFabMenu(
+          isOpen: _isFabOpen,
+          onToggle: _toggleFab,
+          onUploadPhoto: _onUploadPhoto,
+          onCreatePost: _onCreatePost,
         ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      bottomNavigationBar: HomeBottomNav(
-        currentTab: _currentTab,
-        onTabChanged: (tab) => setState(() => _currentTab = tab),
-      ),
+      ],
     );
   }
 }
