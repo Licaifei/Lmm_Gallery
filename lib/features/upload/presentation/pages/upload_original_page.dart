@@ -28,7 +28,7 @@ class UploadOriginalPage extends StatelessWidget {
               Row(
                 children: [
                   IconButton(
-                    onPressed: () {},
+                    onPressed: () => Navigator.maybePop(context),
                     icon: const Icon(Icons.arrow_back, color: AppColors.inkBlack),
                   ),
                   const SizedBox(width: 4),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../post/presentation/pages/create_post_page.dart';
+import '../../../upload/presentation/pages/upload_original_page.dart';
 import '../../data/home_feed_mock_data.dart';
 import '../../domain/feed_models.dart';
 import '../widgets/feed_card.dart';
@@ -50,15 +52,17 @@ class _HomePageState extends State<HomePage> {
 
   void _onUploadPhoto() {
     setState(() => _isFabOpen = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('上传照片 - 功能开发中')),
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const UploadOriginalPage()),
     );
   }
 
   void _onCreatePost() {
     setState(() => _isFabOpen = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('发布动态 - 功能开发中')),
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CreatePostPage()),
     );
   }
 

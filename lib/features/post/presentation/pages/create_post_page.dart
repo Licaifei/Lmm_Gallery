@@ -57,7 +57,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
               Row(
                 children: [
                   IconButton(
-                    onPressed: () {},
+                    onPressed: () => Navigator.maybePop(context),
                     icon: const Icon(Icons.close, color: AppColors.inkBlack),
                   ),
                   const SizedBox(width: 4),
