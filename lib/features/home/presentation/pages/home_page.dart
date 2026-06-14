@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../interactions/domain/interaction_models.dart';
+import '../../../interactions/domain/interaction_reducer.dart';
 import '../../../post/presentation/pages/create_post_page.dart';
 import '../../../upload/presentation/pages/upload_original_page.dart';
 import '../../data/home_feed_mock_data.dart';
@@ -19,6 +21,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final InteractionReducer _interactionReducer = const InteractionReducer();
   HomeTab _currentTab = HomeTab.home;
   late List<FeedPost> _posts;
   bool _isFabOpen = false;
@@ -32,10 +35,17 @@ class _HomePageState extends State<HomePage> {
   void _onLikeTap(int index) {
     setState(() {
       final post = _posts[index];
-      final wasLiked = post.liked;
+      final next = _interactionReducer.toggleLikeOptimistic(
+        PostInteractionState(
+          postId: post.id,
+          liked: post.liked,
+          likeCount: post.likeCount,
+          commentCount: post.commentCount,
+        ),
+      );
       _posts[index] = post.copyWith(
-        liked: !wasLiked,
-        likeCount: wasLiked ? post.likeCount - 1 : post.likeCount + 1,
+        liked: next.liked,
+        likeCount: next.likeCount,
       );
     });
   }
